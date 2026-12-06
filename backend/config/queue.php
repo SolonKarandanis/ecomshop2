@@ -41,7 +41,10 @@ return [
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
             'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
-            'after_commit' => false,
+            // Mail and Notifications queued inside a DB::transaction wait for it
+            // to commit, so a worker never picks up a job for a row it can't see
+            // yet, and a rolled-back change never notifies anyone.
+            'after_commit' => true,
         ],
 
         'beanstalkd' => [

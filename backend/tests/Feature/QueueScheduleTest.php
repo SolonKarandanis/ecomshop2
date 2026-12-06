@@ -32,3 +32,7 @@ it('backs off before retrying a failed job, instead of retrying it straight away
 it('never starts a second worker while one is still running', function () {
     expect(queueWorkerEvent()->withoutOverlapping)->toBeTrue();
 });
+
+it('lets a lock left by a killed worker expire within minutes, not a day', function () {
+    expect(queueWorkerEvent()->expiresAt)->toBe(5);
+});
